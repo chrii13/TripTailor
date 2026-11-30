@@ -86,9 +86,8 @@ export function SiteFooter() {
           <div id="dati-personali" className="scroll-mt-20">
             <ColonnaTitolo>Dati personali</ColonnaTitolo>
             <p className="text-sm text-muted-foreground">
-              Nessun account e nessun database. Ciò che inserisci va a Google Gemini; i
-              luoghi anche a LocationIQ, overpass.ch e, con il periodo, a Open-Meteo. Vercel
-              ospita il sito e conta le visite.
+              Nessun account né database. Ciò che inserisci va a Google Gemini e, in parte, a
+              LocationIQ, Open-Meteo e overpass.ch. Sito e statistiche: Vercel.
             </p>
           </div>
 
