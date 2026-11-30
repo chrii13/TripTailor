@@ -86,8 +86,10 @@ export function SiteFooter() {
           <div>
             <ColonnaTitolo>Dati personali</ColonnaTitolo>
             <p className="text-sm text-muted-foreground">
-              Nessun account e nulla viene salvato. Destinazione, date e composizione del
-              gruppo vengono inviati a Google Gemini solo per generare l&apos;itinerario.
+              Nessun account e nessun database: dati inseriti e risultati sono salvati solo in
+              questa scheda del browser. Per generarli, ciò che inserisci va a Google Gemini; i
+              luoghi, già mentre li scrivi, a LocationIQ; coordinate e periodo a Open-Meteo;
+              l&apos;area delle tappe a overpass.ch. Vercel ospita il sito e conta le visite.
             </p>
           </div>
 

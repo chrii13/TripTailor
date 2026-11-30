@@ -205,7 +205,7 @@ export async function POST(request: Request) {
     const finestraLocationIq = finestraScorrevole(FINESTRA_LOCATIONIQ_MS);
     const centro = await geocodeDestination(destination);
     if (centro?.lat == null || centro.lon == null) {
-      console.error(`Consigli cena: destinazione "${destination}" non geocodificata, nessun consiglio`);
+      console.error("Consigli cena: destinazione non geocodificata, nessun consiglio");
       return nessunConsiglio();
     }
     const coordinate = { lat: centro.lat, lon: centro.lon };

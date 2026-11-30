@@ -10,6 +10,17 @@ function toDateArray(date: string, time: string): DateArray {
   return [year, month, day, hour, minute];
 }
 
+/** La fine di un'attività: "23:00–01:00" finisce il giorno dopo, non ventidue ore prima di cominciare. */
+function toEndDateArray(date: string, startTime: string, endTime: string): DateArray {
+  const start = toDateArray(date, startTime);
+  const end = toDateArray(date, endTime);
+  if (end[3]! * 60 + end[4]! >= start[3]! * 60 + start[4]!) return end;
+
+  // Passa da Date per i cambi di mese e d'anno: "32 dicembre" lo rifiuterebbe la libreria.
+  const next = new Date(end[0], end[1] - 1, end[2] + 1);
+  return [next.getFullYear(), next.getMonth() + 1, next.getDate(), end[3]!, end[4]!];
+}
+
 function buildDescription(activity: Activity): string {
   return [
     activity.description,
@@ -31,7 +42,7 @@ export function buildItineraryIcs(tripData: TripFormValues, itinerary: Itinerary
 
         events.push({
           start: toDateArray(day.date, startTime),
-          end: toDateArray(day.date, endTime),
+          end: toEndDateArray(day.date, startTime, endTime),
           // ics's default `startOutputType` is "utc", which converts the local wall-clock
           // times above using the current machine's timezone offset (adding a "Z" suffix).
           // We want floating local time instead (RFC 5545 form #1) so the event always

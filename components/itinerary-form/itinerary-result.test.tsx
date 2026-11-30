@@ -459,3 +459,30 @@ describe("ItineraryResult — consigli sulla valigia", () => {
     expect(document.querySelector("[data-packing-list]")).toBeNull();
   });
 });
+
+describe("ItineraryResult — dettaglio di un'attività", () => {
+  it("chiudendolo il focus torna sull'attività da cui si era partiti", async () => {
+    const user = userEvent.setup();
+    renderResult();
+
+    // La seconda, non la prima: così un ritorno «al primo bottone della pagina» non basta.
+    const attivita = screen.getByRole("button", { name: /Pantheon/ });
+    await user.click(attivita);
+    await screen.findByRole("dialog", { name: "Pantheon" });
+    await user.keyboard("{Escape}");
+
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+    // waitFor: Radix restituisce il focus in un timer, dopo aver smontato la finestra.
+    await waitFor(() => expect(attivita).toHaveFocus());
+  });
+
+  it("il bottone di chiusura ha un nome in italiano e chiude", async () => {
+    const user = userEvent.setup();
+    renderResult();
+
+    await user.click(screen.getByRole("button", { name: /Colosseo/ }));
+    await user.click(await screen.findByRole("button", { name: "Chiudi" }));
+
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+  });
+});
