@@ -145,3 +145,15 @@ describe("DiscoverForm — ripristino da sessionStorage", () => {
     expect(screen.queryByRole("heading", { name: "Dove puoi andare" })).toBeNull();
   });
 });
+
+describe("DiscoverForm — dati personali", () => {
+  it("dice a chi vanno i dati e rimanda al testo completo senza lasciare il form", () => {
+    render(<DiscoverForm />);
+
+    expect(screen.getByText(/Google Gemini; la città di partenza, già mentre la scrivi, a LocationIQ/)).toBeInTheDocument();
+    const rimando = screen.getByRole("link", { name: /^Altro sui dati personali ?\(si apre in una nuova scheda\)$/ });
+    expect(rimando).toHaveAttribute("href", "/#dati-personali");
+    // In un'altra scheda: in questa si perderebbe ciò che è già stato scritto.
+    expect(rimando).toHaveAttribute("target", "_blank");
+  });
+});

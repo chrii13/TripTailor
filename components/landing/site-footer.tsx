@@ -83,13 +83,14 @@ export function SiteFooter() {
             </ul>
           </div>
 
-          <div>
+          <div id="dati-personali" className="scroll-mt-20">
             <ColonnaTitolo>Dati personali</ColonnaTitolo>
             <p className="text-sm text-muted-foreground">
-              Nessun account e nessun database: dati inseriti e risultati sono salvati solo in
-              questa scheda del browser. Per generarli, ciò che inserisci va a Google Gemini; i
-              luoghi, già mentre li scrivi, a LocationIQ; coordinate e periodo a Open-Meteo;
-              l&apos;area delle tappe a overpass.ch. Vercel ospita il sito e conta le visite.
+              Nessun account e nessun database: dati inseriti e risultati sono salvati solo
+              nella scheda del browser in cui li inserisci. Per generarli, ciò che inserisci va
+              a Google Gemini; destinazione o città di partenza, già mentre le scrivi, e poi le
+              tappe a LocationIQ; coordinate e periodo a Open-Meteo; l&apos;area delle tappe a
+              overpass.ch. Vercel ospita il sito e conta le visite.
             </p>
           </div>
 

@@ -34,6 +34,7 @@ import type { DinnerSuggestion } from "@/app/api/dinner-suggestions/route";
 import { loadCreaSession, saveCreaSession } from "@/lib/crea-session-storage";
 import { ParticipantRow } from "./participant-row";
 import { ItineraryResult } from "./itinerary-result";
+import { PrivacyNote } from "@/components/privacy-note";
 import { DestinationAutocomplete } from "./destination-autocomplete";
 
 const defaultValues: TripFormValues = {
@@ -558,6 +559,7 @@ export function ItineraryForm({ prefill }: ItineraryFormProps) {
             <p className="mt-3 text-center text-xs text-muted-foreground">
               Ci vuole meno di un minuto. Potrai modificare tutto in seguito.
             </p>
+            <PrivacyNote luogo="destinazione" />
           </div>
         </form>
       </CardContent>
