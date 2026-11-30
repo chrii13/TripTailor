@@ -1,6 +1,12 @@
 import { z } from "zod";
 import { startOfToday } from "./calendar-date";
 
+// Zod compila gli schemi con `new Function`, che la Content-Security-Policy non ammette: senza
+// questa riga ci proverebbe e la violazione finirebbe in console. Zod lo decide quando uno
+// schema nasce, quindi la riga deve girare prima: sta qui perché le pagine con un form
+// caricano questo modulo per primo.
+z.config({ jitless: true });
+
 // Limiti dei campi di testo: stessi numeri per lo schema del form e per quello
 // della richiesta, così l'utente li vede nell'interfaccia invece di ricevere un
 // 400 su un errore che non potrebbe capire.

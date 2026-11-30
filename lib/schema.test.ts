@@ -1,3 +1,4 @@
+import { z } from "zod";
 import { afterAll, beforeAll, describe, it, expect, vi } from "vitest";
 import { tripFormSchema, PARTICIPANT_TYPE_LABELS, MAX_DESTINATION_LENGTH, MAX_STYLE_NOTES_LENGTH, MAX_MUST_SEE_LENGTH } from "./schema";
 
@@ -261,4 +262,9 @@ describe("PARTICIPANT_TYPE_LABELS", () => {
     expect(PARTICIPANT_TYPE_LABELS.ragazzo).toBe("Ragazzo/a");
     expect(PARTICIPANT_TYPE_LABELS.adulto).toBe("Adulto/a");
   });
+});
+
+// La Content-Security-Policy non ammette eval, che zod proverebbe a ogni pagina.
+it("zod non compila gli schemi con eval", () => {
+  expect(z.config().jitless).toBe(true);
 });
