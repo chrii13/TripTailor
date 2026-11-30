@@ -32,10 +32,10 @@ const nextConfig: NextConfig = {
           { key: "X-Frame-Options", value: "DENY" },
           { key: "X-Content-Type-Options", value: "nosniff" },
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
-          // Report-Only non blocca niente: segnala in console ciò che la policy fermerebbe.
-          // Solo in produzione, perché in sviluppo la ricarica a caldo di Next usa eval.
-          ...(process.env.NODE_ENV === "production"
-            ? [{ key: "Content-Security-Policy-Report-Only", value: POLICY }]
+          // Non in sviluppo, dove la ricarica a caldo di Next usa eval, e non nelle anteprime di
+          // Vercel, dove fermerebbe la loro barra degli strumenti.
+          ...(process.env.NODE_ENV === "production" && process.env.VERCEL_ENV !== "preview"
+            ? [{ key: "Content-Security-Policy", value: POLICY }]
             : []),
         ],
       },
