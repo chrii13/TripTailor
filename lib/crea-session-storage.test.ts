@@ -171,6 +171,23 @@ describe("crea-session-storage — contenuto non valido", () => {
     expect(loadCreaSession()).toBeNull();
   });
 
+  // Il browser cancella un orario malformato dal campo a schermo, ma il form lo terrebbe:
+  // un campo che appare vuoto non si può svuotare, e il server rifiuterebbe l'invio.
+  it.each(["arrivalTime", "departureTime"])("scarta un %s che non è un orario", (campo) => {
+    const grezzo = JSON.parse(grezza());
+    grezzo.submitted[campo] = "ciao";
+    sessionStorage.setItem(CHIAVE, JSON.stringify(grezzo));
+    expect(loadCreaSession()).toBeNull();
+  });
+
+  it("tiene gli orari validi", () => {
+    const grezzo = JSON.parse(grezza());
+    grezzo.submitted.arrivalTime = "09:30";
+    grezzo.submitted.departureTime = "";
+    sessionStorage.setItem(CHIAVE, JSON.stringify(grezzo));
+    expect(loadCreaSession()?.submitted.arrivalTime).toBe("09:30");
+  });
+
   it("scarta un modo che non esiste", () => {
     sessionStorage.setItem(CHIAVE, grezza({ mode: "risultato" }));
     expect(loadCreaSession()).toBeNull();

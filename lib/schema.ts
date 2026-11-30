@@ -15,6 +15,12 @@ export const AGE_RANGES = {
 } as const;
 
 export const MAX_TRIP_DAYS = 14;
+
+// "HH:MM" oppure la stringa vuota del campo lasciato in bianco: ciò che il nostro
+// <input type="time">, con lo step di default, produce. Lo stesso formato nel form,
+// nella sessione salvata e nella richiesta.
+export const ORARIO_REGEX = /^(([01]\d|2[0-3]):[0-5]\d)?$/;
+
 const MS_PER_DAY = 1000 * 60 * 60 * 24;
 
 export type ParticipantType = keyof typeof AGE_RANGES;
@@ -75,8 +81,14 @@ export const tripFormSchema = z.object({
   budget: z.number().min(0),
   styleNotes: z.string().max(MAX_STYLE_NOTES_LENGTH, `Massimo ${MAX_STYLE_NOTES_LENGTH} caratteri`).optional(),
   mustSee: z.string().max(MAX_MUST_SEE_LENGTH, `Massimo ${MAX_MUST_SEE_LENGTH} caratteri`).optional(),
-  arrivalTime: z.string().optional(),
-  departureTime: z.string().optional(),
+  arrivalTime: z
+    .string()
+    .regex(ORARIO_REGEX, "Orario di arrivo non valido: sceglilo di nuovo dalle date del viaggio")
+    .optional(),
+  departureTime: z
+    .string()
+    .regex(ORARIO_REGEX, "Orario di partenza non valido: sceglilo di nuovo dalle date del viaggio")
+    .optional(),
 });
 
 export type TripFormValues = z.infer<typeof tripFormSchema>;

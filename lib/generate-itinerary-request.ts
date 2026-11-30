@@ -6,6 +6,7 @@ import {
   MAX_DESTINATION_LENGTH,
   MAX_STYLE_NOTES_LENGTH,
   MAX_MUST_SEE_LENGTH,
+  ORARIO_REGEX,
 } from "./schema";
 
 const MS_PER_DAY = 1000 * 60 * 60 * 24;
@@ -37,12 +38,9 @@ const dateRangeSchema = z
       )
   );
 
-// L'orario finisce interpolato nel prompt: si accetta solo ciò che un <input type="time">
-// sa produrre, cioè "HH:MM" oppure la stringa vuota del campo lasciato in bianco.
-const orarioSchema = z
-  .string()
-  .regex(/^(([01]\d|2[0-3]):[0-5]\d)?$/)
-  .optional();
+// L'orario finisce interpolato nel prompt: si accetta solo ciò che il nostro form produce,
+// cioè "HH:MM" oppure la stringa vuota del campo lasciato in bianco.
+const orarioSchema = z.string().regex(ORARIO_REGEX).optional();
 
 export const generateItineraryRequestSchema = z.object({
   destination: z.string().trim().min(1).max(MAX_DESTINATION_LENGTH),

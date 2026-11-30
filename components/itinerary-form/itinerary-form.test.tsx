@@ -16,6 +16,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { ItineraryForm } from "@/components/itinerary-form/itinerary-form";
 import { decodeCreaPrefill } from "@/lib/crea-query-params";
+import { saveCreaSession } from "@/lib/crea-session-storage";
 
 // "Oggi" fissato a martedì 12 maggio 2026: a metà mese, così i giorni scelti
 // (20 e 24) sono nello stesso riquadro del calendario e non serve navigare.
@@ -299,6 +300,40 @@ describe("ItineraryForm — itinerario ripreso dalla sessione", () => {
     // ritrovarsi l'itinerario di Roma sarebbe peggio che perderlo.
     expect(screen.queryByRole("heading", { name: /Si parte per Roma/ })).toBeNull();
     expect(screen.getByLabelText("Destinazione")).toHaveValue("Lisbona, Portogallo");
+  });
+});
+
+describe("ItineraryForm — orari di arrivo e partenza", () => {
+  // Dal form un orario malformato non si scrive: il campo è un <input type="time">. Poteva
+  // però tornare da sessionStorage, che è scrivibile da chiunque, e il browser lo cancella
+  // dal campo a schermo mentre il form continua a tenerlo: partiva verso il server, che
+  // rispondeva 400 con un errore generico, e un campo che appare vuoto non si può svuotare.
+  // Ora la sessione si scarta al ripristino, come ogni altro valore malformato.
+  it("una sessione con un orario malformato non si riprende: il form parte vuoto", async () => {
+    saveCreaSession({
+      mode: "form",
+      submitted: {
+        destination: "Roma, Italia",
+        dateRange: { from: new Date(2026, 4, 20), to: new Date(2026, 4, 24) },
+        participants: [{ type: "adulto", age: 30 }],
+        budget: 1000,
+        styleNotes: "",
+        mustSee: "",
+        arrivalTime: "ciao",
+        departureTime: "",
+      },
+      itinerary: { days: [{ date: "2026-05-20", mattina: [ACTIVITY], pomeriggio: [], sera: [] }] },
+      weather: null,
+      countryInfo: null,
+      dinner: null,
+    });
+
+    render(<ItineraryForm />);
+
+    // render() esegue già l'effetto del ripristino: una sessione ripresa avrebbe scritto
+    // «Roma, Italia» qui prima di questa riga.
+    expect(screen.getByLabelText("Destinazione")).toHaveValue("");
+    expect(screen.getByRole("button", { name: /Date del viaggio/ })).toHaveTextContent("Seleziona le date");
   });
 });
 

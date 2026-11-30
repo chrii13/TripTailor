@@ -4,6 +4,7 @@ import {
   MAX_DESTINATION_LENGTH,
   MAX_MUST_SEE_LENGTH,
   MAX_STYLE_NOTES_LENGTH,
+  ORARIO_REGEX,
   participantSchema,
   type TripFormValues,
 } from "./schema";
@@ -63,8 +64,11 @@ const storedSubmittedSchema = z.object({
   budget: z.number().min(0),
   styleNotes: z.string().max(MAX_STYLE_NOTES_LENGTH).optional(),
   mustSee: z.string().max(MAX_MUST_SEE_LENGTH).optional(),
-  arrivalTime: z.string().optional(),
-  departureTime: z.string().optional(),
+  // Un orario malformato va fermato qui e non nel form: il browser lo cancella dal
+  // <input type="time"> a schermo mentre il form continua a tenerlo, e un campo che
+  // appare già vuoto non si può svuotare.
+  arrivalTime: z.string().regex(ORARIO_REGEX).optional(),
+  departureTime: z.string().regex(ORARIO_REGEX).optional(),
 });
 
 const storedWeatherSchema = z.array(
