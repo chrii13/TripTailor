@@ -86,11 +86,9 @@ export function SiteFooter() {
           <div id="dati-personali" className="scroll-mt-20">
             <ColonnaTitolo>Dati personali</ColonnaTitolo>
             <p className="text-sm text-muted-foreground">
-              Nessun account e nessun database: dati inseriti e risultati sono salvati solo
-              nella scheda del browser in cui li inserisci. Per generarli, ciò che inserisci va
-              a Google Gemini; destinazione o città di partenza, già mentre le scrivi, e poi le
-              tappe a LocationIQ; coordinate e periodo a Open-Meteo; l&apos;area delle tappe a
-              overpass.ch. Vercel ospita il sito e conta le visite.
+              Nessun account e nessun database. Ciò che inserisci va a Google Gemini; i
+              luoghi anche a LocationIQ, overpass.ch e, con il periodo, a Open-Meteo. Vercel
+              ospita il sito e conta le visite.
             </p>
           </div>
 
@@ -122,7 +120,7 @@ export function SiteFooter() {
         </div>
 
         <div className="mt-10 flex flex-wrap justify-between gap-x-6 gap-y-1 border-t border-border py-5 text-xs text-muted-foreground">
-          <span>TripTailor — progetto personale</span>
+          <span>TripTailor — Creato da Christian Petrone (social: @chri13)</span>
           <span>{new Date().getFullYear()}</span>
         </div>
       </div>

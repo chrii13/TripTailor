@@ -1,6 +1,6 @@
 /**
- * L'avviso sotto il bottone d'invio dei due form. Il testo completo sta nel footer della
- * landing (`#dati-personali`), una volta sola: qui c'è il minimo per decidere se inviare.
+ * L'avviso sotto il bottone d'invio dei due form. L'elenco dei servizi sta nel footer della
+ * landing (`#dati-personali`); «già mentre la scrivi» invece sta solo qui: non toglierlo.
  */
 export function PrivacyNote({ luogo }: { luogo: "destinazione" | "città di partenza" }) {
   return (
