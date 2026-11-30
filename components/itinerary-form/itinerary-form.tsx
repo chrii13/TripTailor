@@ -279,8 +279,16 @@ export function ItineraryForm({ prefill }: ItineraryFormProps) {
                     type="button"
                     variant="outline"
                     aria-labelledby="date-label date-value"
-                    aria-invalid={errors.dateRange ? true : undefined}
-                    aria-describedby={errors.dateRange ? "date-error" : undefined}
+                    aria-invalid={errors.dateRange || errors.arrivalTime || errors.departureTime ? true : undefined}
+                    aria-describedby={
+                      [
+                        errors.dateRange && "date-error",
+                        errors.arrivalTime && "arrival-time-error",
+                        errors.departureTime && "departure-time-error",
+                      ]
+                        .filter(Boolean)
+                        .join(" ") || undefined
+                    }
                     className={cn(
                       "w-full justify-start rounded-md text-left font-normal",
                       !dateRange?.from && "text-muted-foreground"
@@ -321,13 +329,27 @@ export function ItineraryForm({ prefill }: ItineraryFormProps) {
                       <Label htmlFor="arrival-time" className="text-xs text-muted-foreground">
                         Arrivo (opzionale)
                       </Label>
-                      <Input id="arrival-time" type="time" className="w-full" {...register("arrivalTime")} />
+                      <Input
+                        id="arrival-time"
+                        type="time"
+                        className="w-full"
+                        aria-invalid={errors.arrivalTime ? true : undefined}
+                        aria-describedby={errors.arrivalTime ? "arrival-time-error" : undefined}
+                        {...register("arrivalTime")}
+                      />
                     </div>
                     <div className="min-w-0 space-y-1">
                       <Label htmlFor="departure-time" className="text-xs text-muted-foreground">
                         Partenza (opzionale)
                       </Label>
-                      <Input id="departure-time" type="time" className="w-full" {...register("departureTime")} />
+                      <Input
+                        id="departure-time"
+                        type="time"
+                        className="w-full"
+                        aria-invalid={errors.departureTime ? true : undefined}
+                        aria-describedby={errors.departureTime ? "departure-time-error" : undefined}
+                        {...register("departureTime")}
+                      />
                     </div>
                   </div>
                 </PopoverContent>
@@ -335,6 +357,17 @@ export function ItineraryForm({ prefill }: ItineraryFormProps) {
               {errors.dateRange && (
                 <p id="date-error" role="alert" className="text-sm text-destructive">
                   {errors.dateRange.message}
+                </p>
+              )}
+              {/* Fuori dal pannello, che all'invio è chiuso: dentro non lo vedrebbe nessuno. */}
+              {errors.arrivalTime && (
+                <p id="arrival-time-error" role="alert" className="text-sm text-destructive">
+                  {errors.arrivalTime.message}
+                </p>
+              )}
+              {errors.departureTime && (
+                <p id="departure-time-error" role="alert" className="text-sm text-destructive">
+                  {errors.departureTime.message}
                 </p>
               )}
             </div>

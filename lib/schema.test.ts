@@ -227,6 +227,24 @@ describe("tripFormSchema", () => {
     }
   });
 
+  // Lo stesso formato che il server pretende (lib/generate-itinerary-request.ts): un orario
+  // che passasse qui verrebbe rifiutato là con un 400, e l'utente vedrebbe un errore generico
+  // invece del messaggio accanto al campo.
+  it.each(["ciao!", "25:00", "12:60", "9:30", "12:30:00", " 12:30"])(
+    "rifiuta l'orario «%s», sia di arrivo sia di partenza",
+    (orario) => {
+      for (const campo of ["arrivalTime", "departureTime"] as const) {
+        const result = tripFormSchema.safeParse({ ...baseValid, [campo]: orario });
+        expect(result.success).toBe(false);
+        if (!result.success) expect(result.error.issues[0].path).toEqual([campo]);
+      }
+    }
+  );
+
+  it.each(["", "00:00", "09:30", "23:59"])("accetta l'orario «%s»", (orario) => {
+    expect(tripFormSchema.safeParse({ ...baseValid, arrivalTime: orario, departureTime: orario }).success).toBe(true);
+  });
+
   it("accetta un viaggio senza orario di arrivo/partenza (campi opzionali)", () => {
     const result = tripFormSchema.safeParse(baseValid);
     expect(result.success).toBe(true);
