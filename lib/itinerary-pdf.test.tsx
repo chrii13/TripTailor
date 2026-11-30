@@ -1,4 +1,5 @@
 import path from "node:path";
+import zlib from "node:zlib";
 import fs from "node:fs";
 import { isValidElement, type ReactNode } from "react";
 import { describe, it, expect, beforeAll } from "vitest";
@@ -53,6 +54,31 @@ describe("PDF dell'itinerario", () => {
   it("produce un PDF valido", () => {
     expect(pdf.subarray(0, 5).toString()).toBe("%PDF-");
     expect(pdf.length).toBeGreaterThan(10_000);
+  });
+
+  // I glifi unici di «tt», «fi» e «ff» finiscono nella mappa del testo come <0074 0074>, con
+  // uno spazio che alcuni lettori non accettano: copiando o cercando, «città» diventava «cità».
+  // Per questo i font in public/fonts non hanno più la funzione «liga».
+  it("ogni glifo porta un carattere solo, così il testo si copia e si cerca intero", async () => {
+    // Una destinazione con «ff» e «fi»: nel PDF di prova i titoli in Fraunces non ne hanno, e
+    // senza questa il test non direbbe niente di quel font.
+    const documento = (
+      <ItineraryDocument {...PDF_FIXTURE} tripData={{ ...PDF_FIXTURE.tripData, destination: "Offida e Fiesole, affini" }} />
+    );
+    const contenuto = (await renderToBuffer(documento)).toString("latin1");
+    const mappe = [...contenuto.matchAll(/stream\r?\n([\s\S]*?)\r?\nendstream/g)]
+      .map(([, corpo]) => {
+        try {
+          return zlib.inflateSync(Buffer.from(corpo, "latin1")).toString("latin1");
+        } catch {
+          return "";
+        }
+      })
+      .filter((testo) => testo.includes("beginbfrange"));
+
+    // Tre font, tre mappe: senza questa riga il test passerebbe anche non trovandone nessuna.
+    expect(mappe).toHaveLength(3);
+    for (const mappa of mappe) expect(mappa).not.toMatch(/<[0-9a-f]{4} [0-9a-f]{4}/);
   });
 
   it("apre con una copertina e dedica una pagina a ogni giorno", () => {

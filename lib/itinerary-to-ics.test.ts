@@ -110,6 +110,23 @@ describe("buildItineraryIcs", () => {
     expect(result).toContain("DTEND:20260901T153000\r\n");
   });
 
+  it.each([
+    // Il 31 e non un giorno qualunque: la libreria rifiuta il giorno 32, mentre un 31 di troppo
+    // lo corregge da sola e il test passerebbe anche senza il cambio di data.
+    ["23:00–01:00", "20261231T230000", "20270101T010000"],
+    // La mezzanotte esatta è già il giorno dopo, e l'ora può essere scritta senza zero.
+    ["22:00–00:00", "20261231T220000", "20270101T000000"],
+    ["22:00–1:30", "20261231T220000", "20270101T013000"],
+    // Il confronto è sui numeri: come testo "9:30" verrebbe dopo "11:00".
+    ["9:30–11:00", "20261231T093000", "20261231T110000"],
+  ])("un'attività %s finisce dopo essere cominciata, anche oltre la mezzanotte", (orario, inizio, fine) => {
+    const result = buildItineraryIcs(tripData, {
+      days: [{ date: "2026-12-31", mattina: [], pomeriggio: [], sera: [makeActivity({ suggestedTime: orario })] }],
+    });
+    expect(result).toContain(`DTSTART:${inizio}\r\n`);
+    expect(result).toContain(`DTEND:${fine}\r\n`);
+  });
+
   it("usa l'orario locale in forma \"floating\" (nessuna conversione UTC, nessun suffisso Z)", () => {
     const result = buildItineraryIcs(tripData, itinerary);
     // La prima attività ha suggestedTime "09:00–11:00" il 2026-09-01: deve comparire

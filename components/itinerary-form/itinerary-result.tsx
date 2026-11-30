@@ -453,6 +453,10 @@ export function ItineraryResult({
   const [dinnerAnswered, setDinnerAnswered] = useState(consigliIniziali !== null);
   const reduceMotion = useReducedMotion();
   const titleRef = useRef<HTMLHeadingElement>(null);
+  // L'attività da cui si è aperto il dettaglio. Radix restituirebbe il focus al proprio
+  // DialogTrigger, che qui non c'è (le attività sono molte e la finestra una): senza questo
+  // riferimento, chiudendola il focus cadeva sul body e la tastiera ripartiva da capo.
+  const openedFromRef = useRef<HTMLButtonElement>(null);
 
   // Il form viene sostituito da questa vista: senza spostare il focus resterebbe
   // su <body> e lo screen reader non annuncerebbe l'esito della generazione.
@@ -684,7 +688,8 @@ export function ItineraryResult({
                               <button
                                 key={activityIndex}
                                 type="button"
-                                onClick={() => {
+                                onClick={(event) => {
+                                  openedFromRef.current = event.currentTarget;
                                   setSelectedActivity(activity);
                                   setOpen(true);
                                 }}
@@ -784,7 +789,12 @@ export function ItineraryResult({
       </CardContent>
 
       <Dialog open={open} onOpenChange={setOpen}>
-        <DialogContent>
+        <DialogContent
+          onCloseAutoFocus={(event) => {
+            event.preventDefault();
+            openedFromRef.current?.focus();
+          }}
+        >
           {selectedActivity && (
             <>
               <DialogHeader>
