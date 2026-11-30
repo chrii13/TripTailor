@@ -4,21 +4,20 @@ import type { Activity, ItineraryResponse } from "@/lib/itinerary-schema";
 
 const SLOTS = ["mattina", "pomeriggio", "sera"] as const;
 
-function toDateArray(date: string, time: string): DateArray {
-  const [year, month, day] = date.split("-").map(Number);
+// Una "sera" che comincia prima di quest'ora è la notte che segue il giorno a cui appartiene.
+const FINE_NOTTE_MINUTI = 5 * 60;
+
+function toMinutes(time: string): number {
   const [hour, minute] = time.split(":").map(Number);
-  return [year, month, day, hour, minute];
+  return hour * 60 + minute;
 }
 
-/** La fine di un'attività: "23:00–01:00" finisce il giorno dopo, non ventidue ore prima di cominciare. */
-function toEndDateArray(date: string, startTime: string, endTime: string): DateArray {
-  const start = toDateArray(date, startTime);
-  const end = toDateArray(date, endTime);
-  if (end[3]! * 60 + end[4]! >= start[3]! * 60 + start[4]!) return end;
-
+function toDateArray(date: string, time: string, daysLater: number): DateArray {
+  const [year, month, day] = date.split("-").map(Number);
+  const [hour, minute] = time.split(":").map(Number);
   // Passa da Date per i cambi di mese e d'anno: "32 dicembre" lo rifiuterebbe la libreria.
-  const next = new Date(end[0], end[1] - 1, end[2] + 1);
-  return [next.getFullYear(), next.getMonth() + 1, next.getDate(), end[3]!, end[4]!];
+  const d = new Date(year, month - 1, day + daysLater);
+  return [d.getFullYear(), d.getMonth() + 1, d.getDate(), hour, minute];
 }
 
 function buildDescription(activity: Activity): string {
@@ -40,9 +39,13 @@ export function buildItineraryIcs(tripData: TripFormValues, itinerary: Itinerary
         // con o senza spazi attorno o ai bordi della stringa.
         const [startTime, endTime] = activity.suggestedTime.trim().split(/\s*[-–—]\s*/);
 
+        const startDay = slot === "sera" && toMinutes(startTime) < FINE_NOTTE_MINUTI ? 1 : 0;
+        // "23:00–01:00" finisce il giorno dopo, non ventidue ore prima di cominciare.
+        const endDay = startDay + (toMinutes(endTime) < toMinutes(startTime) ? 1 : 0);
+
         events.push({
-          start: toDateArray(day.date, startTime),
-          end: toEndDateArray(day.date, startTime, endTime),
+          start: toDateArray(day.date, startTime, startDay),
+          end: toDateArray(day.date, endTime, endDay),
           // ics's default `startOutputType` is "utc", which converts the local wall-clock
           // times above using the current machine's timezone offset (adding a "Z" suffix).
           // We want floating local time instead (RFC 5545 form #1) so the event always

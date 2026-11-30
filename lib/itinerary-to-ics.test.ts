@@ -127,6 +127,30 @@ describe("buildItineraryIcs", () => {
     expect(result).toContain(`DTEND:${fine}\r\n`);
   });
 
+  // "Sera" del 31 dicembre alle 00:30 è la notte che segue, cioè già il 1° gennaio.
+  it.each([
+    ["sera", "00:30–02:00", "20270101T003000", "20270101T020000"],
+    ["sera", "4:59–06:00", "20270101T045900", "20270101T060000"],
+    // Alle 05:00 non è più la notte prima: un orario così in fascia serale resta com'è scritto.
+    ["sera", "05:00–06:00", "20261231T050000", "20261231T060000"],
+    // Solo la sera: una partenza all'alba è la mattina del giorno scritto.
+    ["mattina", "04:30–06:00", "20261231T043000", "20261231T060000"],
+  ])("un'attività in fascia %s alle %s cade nel giorno giusto", (fascia, orario, inizio, fine) => {
+    const result = buildItineraryIcs(tripData, {
+      days: [
+        {
+          date: "2026-12-31",
+          mattina: [],
+          pomeriggio: [],
+          sera: [],
+          [fascia]: [makeActivity({ suggestedTime: orario })],
+        },
+      ],
+    });
+    expect(result).toContain(`DTSTART:${inizio}\r\n`);
+    expect(result).toContain(`DTEND:${fine}\r\n`);
+  });
+
   it("usa l'orario locale in forma \"floating\" (nessuna conversione UTC, nessun suffisso Z)", () => {
     const result = buildItineraryIcs(tripData, itinerary);
     // La prima attività ha suggestedTime "09:00–11:00" il 2026-09-01: deve comparire

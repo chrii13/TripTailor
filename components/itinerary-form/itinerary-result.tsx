@@ -806,7 +806,9 @@ export function ItineraryResult({
                 </DialogDescription>
               </DialogHeader>
 
-              <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-border bg-border">
+              {/* Sui telefoni la colonna dell'orario è larga quanto l'orario: metà finestra non gli basta
+                  e andava a capo sul trattino. Sotto 360px no: «Gratuito» non starebbe nell'altra. */}
+              <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-border bg-border min-[360px]:max-sm:grid-cols-[max-content_minmax(0,1fr)]">
                 <div className="bg-card px-4 py-3">
                   <dt className="text-xs font-medium tracking-[0.14em] text-muted-foreground uppercase">
                     Orario
