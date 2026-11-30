@@ -44,6 +44,7 @@ import {
 } from "@/lib/discover-trips-expired-search";
 import { buildDiscoverTripsRequestBody } from "@/lib/discover-trips-request-body";
 import type { ErrorCode } from "@/lib/generate-itinerary-errors";
+import { PrivacyNote } from "@/components/privacy-note";
 import { DestinationAutocomplete } from "@/components/itinerary-form/destination-autocomplete";
 import { ParticipantRow } from "@/components/itinerary-form/participant-row";
 import { DiscoverResults } from "@/components/discover-trips/discover-results";
@@ -764,6 +765,7 @@ export function DiscoverForm() {
                   "Trova i miei viaggi"
                 )}
               </Button>
+              <PrivacyNote luogo="città di partenza" />
             </div>
           </form>
         </CardContent>
