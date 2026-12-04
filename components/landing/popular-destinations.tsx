@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { motion, useReducedMotion, type Variants } from "framer-motion";
+import { motion, type Variants } from "framer-motion";
 import {
   Building2,
   Landmark,
@@ -42,15 +42,13 @@ const item: Variants = {
 };
 
 export function PopularDestinations() {
-  const reduceMotion = useReducedMotion();
-
   return (
     <section id="destinazioni" className="scroll-mt-20 px-4 py-16 sm:px-8 sm:py-24">
       <div className="mx-auto max-w-5xl">
         <motion.div
           className="mb-10"
-          initial={reduceMotion ? undefined : { opacity: 0, y: 12 }}
-          whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
+          initial={{ opacity: 0, y: 12 }}
+          whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.6 }}
           transition={{ duration: 0.5, ease: "easeOut" }}
         >
@@ -68,9 +66,9 @@ export function PopularDestinations() {
         </motion.div>
         <motion.div
           className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4"
-          variants={reduceMotion ? undefined : container}
-          initial={reduceMotion ? undefined : "hidden"}
-          whileInView={reduceMotion ? undefined : "visible"}
+          variants={container}
+          initial="hidden"
+          whileInView="visible"
           viewport={{ once: true, amount: 0.3 }}
         >
           {POPULAR_DESTINATIONS.map((destination) => {
@@ -78,7 +76,7 @@ export function PopularDestinations() {
             return (
               <motion.div
                 key={destination.name}
-                variants={reduceMotion ? undefined : item}
+                variants={item}
               >
                 <Link
                   href={`/crea?destination=${encodeURIComponent(destination.query)}`}

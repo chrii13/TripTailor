@@ -1,20 +1,18 @@
 "use client";
 
 import Link from "next/link";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 
 export function FinalCta() {
-  const reduceMotion = useReducedMotion();
-
   return (
     <section className="bg-primary px-4 py-20 text-primary-foreground sm:px-8 sm:py-28">
       <motion.div
         className="mx-auto flex max-w-5xl flex-col items-start gap-6"
-        initial={reduceMotion ? undefined : { opacity: 0, y: 16 }}
-        whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
+        initial={{ opacity: 0, y: 16 }}
+        whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.6 }}
         transition={{ duration: 0.5, ease: "easeOut" }}
       >
@@ -37,7 +35,7 @@ export function FinalCta() {
         <Button
           asChild
           size="lg"
-          className="gap-2 bg-voltage px-8 text-voltage-foreground hover:bg-voltage/90 focus-visible:ring-primary-foreground/70 has-[>svg]:px-8"
+          className="gap-2 bg-voltage px-8 text-voltage-foreground hover:bg-voltage/90 focus-visible:outline-primary-foreground has-[>svg]:px-8"
         >
           <Link href="/crea">
             Crea il tuo itinerario
