@@ -1,10 +1,8 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 
 export function SiteIdentity() {
-  const reduceMotion = useReducedMotion();
-
   return (
     <section
       id="perche"
@@ -12,8 +10,8 @@ export function SiteIdentity() {
     >
       <motion.div
         className="mx-auto max-w-5xl"
-        initial={reduceMotion ? undefined : { opacity: 0, y: 20 }}
-        whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.5 }}
         transition={{ duration: 0.6, ease: "easeOut" }}
       >

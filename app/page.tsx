@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { MotionConfig } from "framer-motion";
 
 import { SiteNav } from "@/components/landing/site-nav";
 import { Hero } from "@/components/landing/hero";
@@ -24,14 +25,19 @@ export default function Home() {
     // resta senza landmark di intestazione e piè di pagina.
     <>
       <SiteNav />
-      <main className="flex min-h-screen flex-col">
-        <Hero />
-        <PopularDestinations />
-        <SiteIdentity />
-        <HowItWorks />
-        <ReverseSearch />
-        <FinalCta />
-      </main>
+      {/* Il server non conosce «Riduci movimento» e manda le sezioni già trasparenti: le animazioni
+          restano sempre e, per chi riduce il movimento, framer-motion toglie gli spostamenti e lascia
+          solo la dissolvenza. Togliere l'animazione a chi riduce lasciava la pagina trasparente. */}
+      <MotionConfig reducedMotion="user">
+        <main className="flex min-h-screen flex-col">
+          <Hero />
+          <PopularDestinations />
+          <SiteIdentity />
+          <HowItWorks />
+          <ReverseSearch />
+          <FinalCta />
+        </main>
+      </MotionConfig>
       <SiteFooter />
     </>
   );

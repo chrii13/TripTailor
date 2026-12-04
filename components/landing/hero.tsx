@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { motion, useReducedMotion, type Variants } from "framer-motion";
+import { motion, type Variants } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -20,40 +20,38 @@ const item: Variants = {
 };
 
 export function Hero() {
-  const reduceMotion = useReducedMotion();
-
   return (
     <section className="px-4 pt-12 pb-16 sm:px-8 sm:pt-16 sm:pb-24">
       <motion.div
         className="mx-auto grid max-w-5xl items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16"
-        variants={reduceMotion ? undefined : container}
-        initial={reduceMotion ? undefined : "hidden"}
-        animate={reduceMotion ? undefined : "visible"}
+        variants={container}
+        initial="hidden"
+        animate="visible"
       >
         <div className="flex flex-col items-start gap-6">
           <motion.span
-            variants={reduceMotion ? undefined : item}
+            variants={item}
             className="text-xs font-semibold tracking-[0.16em] text-muted-foreground uppercase"
           >
             Itinerari generati dall&apos;AI
           </motion.span>
           <motion.h1
-            variants={reduceMotion ? undefined : item}
+            variants={item}
             className="font-display text-[clamp(2.5rem,5.5vw,4rem)] leading-[0.9] font-[725] tracking-[-0.015em] text-balance text-primary uppercase"
           >
             Il tuo <span className="emphasis-mark-display">itinerario</span>, cucito{" "}
             <span className="emphasis-mark-display">su misura</span>.
           </motion.h1>
           <motion.p
-            variants={reduceMotion ? undefined : item}
+            variants={item}
             className="max-w-md text-balance text-muted-foreground sm:text-lg"
           >
             Racconta dove, quando e con chi parti. L&apos;AI disegna il resto,
             giorno per giorno, sul tuo budget e sul meteo del periodo.
           </motion.p>
           <motion.div
-            variants={reduceMotion ? undefined : item}
-            className="flex flex-wrap items-center gap-6"
+            variants={item}
+            className="flex w-full flex-col gap-6 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center"
           >
             <Button asChild size="lg" className="gap-2 px-8 has-[>svg]:px-8">
               <Link href="/crea">
@@ -69,18 +67,15 @@ export function Hero() {
             >
               <Link href="/scopri">Non so dove andare</Link>
             </Button>
-            {/* `after:` estende l'area toccabile: il testo da solo è alto 20px,
-                sotto il minimo di 24px richiesto da WCAG 2.5.8. Non è un link
-                dentro una frase, quindi l'eccezione per i link in linea non vale. */}
             <Link
               href="#come-funziona"
-              className="relative text-sm font-medium text-primary underline underline-offset-4 after:absolute after:-inset-x-1 after:-inset-y-2 after:rounded-full after:content-['']"
+              className="inline-flex min-h-11 items-center self-start text-sm font-medium text-primary underline underline-offset-4 hover:decoration-2 sm:self-auto"
             >
               Guarda come funziona
             </Link>
           </motion.div>
         </div>
-        <motion.div variants={reduceMotion ? undefined : item}>
+        <motion.div variants={item}>
           <ItineraryPreview />
         </motion.div>
       </motion.div>

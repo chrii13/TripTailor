@@ -2,14 +2,13 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 import { ArrowRight, Compass, Pause, Play } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { formatCost, REVERSE_SEARCH_DESTINATIONS } from "./reverse-search-destinations";
 
 export function ReverseSearch() {
-  const reduceMotion = useReducedMotion();
   const [paused, setPaused] = useState(false);
   const chips = [...REVERSE_SEARCH_DESTINATIONS, ...REVERSE_SEARCH_DESTINATIONS];
 
@@ -17,8 +16,8 @@ export function ReverseSearch() {
     <section id="scopri" className="scroll-mt-20 bg-accent px-4 py-16 sm:px-8 sm:py-24">
       <motion.div
         className="mx-auto max-w-5xl"
-        initial={reduceMotion ? undefined : { opacity: 0, y: 12 }}
-        whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
+        initial={{ opacity: 0, y: 12 }}
+        whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.4 }}
         transition={{ duration: 0.5, ease: "easeOut" }}
       >

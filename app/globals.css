@@ -138,8 +138,8 @@
     @apply bg-background text-foreground;
   }
   /* Indicatore di focus per i link nudi e per tutto ciò che non passa dai
-     componenti shadcn (che hanno già `focus-visible:border-ring` a contrasto
-     pieno). Prima l'outline UA era colorato `ring/50` ≈ #8da699: 2.61:1 su
+     componenti shadcn (Button ha un outline suo, Input e Select
+     `focus-visible:border-ring` a contrasto pieno). Prima l'outline UA era colorato `ring/50` ≈ #8da699: 2.61:1 su
      Canvas, sotto la soglia 3:1 di 1.4.11. A colore pieno (--ring #1a4d33) è
      9.75:1 su Canvas e 8.40:1 su Nebbia. Chi imposta `outline-none` (Button,
      Input, Select) sovrascrive questa regola, essendo in un layer superiore. */

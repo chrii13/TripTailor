@@ -231,7 +231,7 @@ Coppie di testo effettivamente usate (soglia AA: 4.5:1 testo normale, 3:1 testo 
 Per completezza, questi punti sono stati controllati e **non** presentano rilievi:
 
 - `lang="it"` presente su `<html>` (`app/layout.tsx:31`).
-- `prefers-reduced-motion`: rispettato in modo esemplare — `useReducedMotion()` in tutti i 9 componenti framer-motion, `motion-safe:` sulle transizioni CSS, `scroll-behavior: smooth` guardato (`globals.css:134-138`), marquee fermato (`:163-167`). Unica eccezione: punto 20.
+- `prefers-reduced-motion`: rispettato in modo esemplare — `useReducedMotion()` in tutti i 9 componenti framer-motion, `motion-safe:` sulle transizioni CSS, `scroll-behavior: smooth` guardato (`globals.css:134-138`), marquee fermato (`:163-167`). Unica eccezione: punto 20. *(Nota del 2026-12-03: il giudizio era sbagliato. Con la preferenza attiva la landing restava trasparente, perché l’HTML del server usciva già con opacità 0; corretto con `MotionConfig reducedMotion="user"`, vedi CLAUDE.md.)*
 - Dialog Radix (`itinerary-result.tsx:370-435`): focus trap, chiusura con `Esc`, ritorno del focus al trigger e `DialogTitle` presente sono gestiti nativamente dalla primitiva; `DialogDescription` in `sr-only` evita il warning di Radix. Corretto.
 - `aria-expanded` sui trigger di Popover e Select: fornito da Radix, non serve aggiungerlo a mano.
 - Navigazione con frecce + `aria-activedescendant` + `Escape` nell'autocompletamento (`destination-autocomplete.tsx:115-130`): logica corretta (il problema è solo la struttura DOM, punto 10).

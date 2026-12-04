@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useReducedMotion, type Variants } from "framer-motion";
+import { motion, type Variants } from "framer-motion";
 import { CloudSun, Sun, Users } from "lucide-react";
 
 const DAYS = [
@@ -42,8 +42,6 @@ const stop: Variants = {
 };
 
 export function ItineraryPreview() {
-  const reduceMotion = useReducedMotion();
-
   return (
     <div className="overflow-hidden rounded-lg border border-border bg-card">
       <div className="flex items-center justify-between border-b border-border bg-secondary px-5 py-4">
@@ -73,9 +71,9 @@ export function ItineraryPreview() {
           card vuota dopo che l'utente ci è arrivato. */}
       <motion.div
         className="divide-y divide-border"
-        variants={reduceMotion ? undefined : list}
-        initial={reduceMotion ? undefined : "hidden"}
-        whileInView={reduceMotion ? undefined : "visible"}
+        variants={list}
+        initial="hidden"
+        whileInView="visible"
         viewport={{ once: true, amount: 0.5 }}
       >
         {DAYS.map((day) => {
@@ -85,7 +83,7 @@ export function ItineraryPreview() {
             <div key={day.label} className="px-5 py-4">
               <motion.div
                 className="mb-3 flex items-center justify-between"
-                variants={reduceMotion ? undefined : stop}
+                variants={stop}
               >
                 <span className="text-xs font-semibold tracking-[0.16em] text-muted-foreground uppercase">
                   {day.label}
@@ -100,7 +98,7 @@ export function ItineraryPreview() {
                   <motion.li
                     key={s.time}
                     className="flex gap-3"
-                    variants={reduceMotion ? undefined : stop}
+                    variants={stop}
                   >
                     <span className="w-11 shrink-0 pt-0.5 text-xs font-medium tabular-nums text-muted-foreground">
                       {s.time}

@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useReducedMotion, type Variants } from "framer-motion";
+import { motion, type Variants } from "framer-motion";
 
 const STEPS = [
   {
@@ -44,8 +44,6 @@ const item: Variants = {
 };
 
 export function HowItWorks() {
-  const reduceMotion = useReducedMotion();
-
   return (
     <section
       id="come-funziona"
@@ -54,8 +52,8 @@ export function HowItWorks() {
       <div className="mx-auto max-w-5xl">
         <motion.div
           className="mb-10"
-          initial={reduceMotion ? undefined : { opacity: 0, y: 12 }}
-          whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
+          initial={{ opacity: 0, y: 12 }}
+          whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.6 }}
           transition={{ duration: 0.5, ease: "easeOut" }}
         >
@@ -85,10 +83,10 @@ export function HowItWorks() {
               key={step.n}
               custom={i}
               className="relative pb-10 last:pb-0"
-              initial={reduceMotion ? undefined : "hidden"}
-              whileInView={reduceMotion ? undefined : "visible"}
+              initial="hidden"
+              whileInView="visible"
               viewport={{ once: true, amount: 0.5 }}
-              variants={reduceMotion ? undefined : item}
+              variants={item}
             >
               <span className="absolute -left-[37px] top-1.5 size-3 rounded-full border-2 border-secondary bg-voltage" />
               {/* Solo cifre: la classe va sull'elemento, non serve un wrapper. */}
